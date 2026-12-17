@@ -24,7 +24,7 @@ selenium-e2e/
    .venv\Scripts\Activate.ps1        # Windows; en Linux/macOS: source .venv/bin/activate
    pip install -r requirements.txt
    ```
-3. Variables (cuenta de prueba creada previamente en Demoblaze):
+3. Variables con una cuenta creada previamente en Demoblaze (*Sign up*). Los valores de abajo son de ejemplo y no existen: con ellos el login falla con "User does not exist.".
    ```powershell
    $env:DEMOBLAZE_USER="usuario_test"; $env:DEMOBLAZE_PASSWORD="password_test"; $env:HEADLESS="false"
    ```
@@ -43,6 +43,7 @@ selenium-e2e/
 6. *Build Now*: stages `Setup` y `E2E Selenium`; resultados en *Test Result*, screenshots en *Artifacts*.
 
 ## Riesgos y supuestos
-- No ejecutado contra demoblaze.com (sin acceso desde el entorno de generación). Validada sintaxis y matching de steps; la primera corrida real puede requerir ajustes de selectores.
+- Ejecutado en local contra demoblaze.com (Chrome headless): 2 escenarios y 6 steps pasan, estable en ejecuciones repetidas.
+- Tras un login correcto Demoblaze recarga la página; `login()` espera a que aparezca "Welcome <usuario>" antes de seguir. Si las credenciales no son válidas, el test falla con el texto del alert (p. ej. `Login rejected by Demoblaze: User does not exist.`).
 - Se asume que agregar al carrito requiere sesión; por eso el escenario hace login primero.
 - La cuenta de prueba debe existir; el proyecto no crea usuarios.
